@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>KEE Construction | Professional Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --primary: #1E3A3A;
+            --primary-dark: #0f2c2c;
+            --accent: #E67E22;
+            --accent-light: #f39c12;
+            --bg: #F4F7F6;
+            --surface: #FFFFFF;
+            --text: #1E2F2F;
+            --text-light: #5B7A7A;
+            --border: #DCE6E6;
+            --shadow: 0 8px 20px rgba(0,0,0,0.05);
+            --shadow-hover: 0 12px 28px rgba(0,0,0,0.1);
+            --radius: 1rem;
+            --radius-sm: 0.75rem;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        nav {
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .logo span {
+            color: var(--accent-light);
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.2s;
+            padding: 0.25rem 0;
+        }
+        .nav-links a:hover {
+            color: var(--accent-light);
+        }
+        .btn-outline-light {
+            border: 2px solid var(--accent-light);
+            background: transparent;
+            color: var(--accent-light);
+            padding: 0.4rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+        .btn-outline-light:hover {
+            background: var(--accent-light);
+            color: var(--primary);
+        }
+        .login-info {
+            color: #e2e8f0;
+            background: rgba(255,255,255,0.1);
+            padding: 0.3rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+        }
+        #app {
+            flex: 1;
+            padding: 2rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.4rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: var(--accent-light);
+            transform: translateY(-1px);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        .btn-sm {
+            padding: 0.3rem 1rem;
+            font-size: 0.85rem;
+        }
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 1.8rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .client-card {
+            background: var(--surface);
+            border-radius: var(--radius-sm);
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+            position: relative;
+            cursor: pointer;
+        }
+        .client-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-light);
+            box-shadow: var(--shadow-hover);
+        }
+        .client-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .project-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin: 0.5rem 0;
+        }
+        .project-location {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            margin-bottom: 1rem;
+        }
+        .badge {
+            background: var(--primary-dark);
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 2rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .badge-warning {
+            background: var(--accent-light);
+            color: var(--primary);
+        }
+        .admin-edit-icon, .admin-delete-icon {
+            position: absolute;
+            top: 0.75rem;
+            width: 2rem;
+            height: 2rem;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.2s;
+            z-index: 2;
+        }
+        .client-card:hover .admin-edit-icon,
+        .client-card:hover .admin-delete-icon {
+            opacity: 0.9;
+        }
+        .admin-edit-icon {
+            right: 3rem;
+            color: var(--accent);
+        }
+        .admin-delete-icon {
+            right: 0.75rem;
+            color: #e74c3c;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 1rem;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 2rem;
+            max-width: 400px;
+            width: 100%;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        .modal-content input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 2rem;
+            font-size: 1rem;
+        }
+        .tabs {
+            display: flex;
+            gap: 1rem 2rem;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .tab {
+            padding: 0.5rem 0;
+            font-weight: 600;
+            color: var(--text-light);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+        }
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--accent);
+        }
+        .detail-section {
+            display: none;
+        }
+        .detail-section.active {
+            display: block;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            background: var(--surface);
+        }
+        th, td {
+            text-align: left;
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            background: #f1f5f9;
+            font-weight: 600;
+        }
+        .action-icon {
+            margin: 0 0.2rem;
+            color: var(--accent);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1.1rem;
+        }
+        .action-icon:hover {
+            transform: scale(1.2);
+        }
+        .gallery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .image-count {
+            background: var(--accent-light);
+            color: var(--primary);
+            padding: 0.25rem 1rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        .image-thumbnail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .image-card {
+            position: relative;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.2s;
+            cursor: pointer;
+            aspect-ratio: 4/3;
+        }
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        .image-card:hover img {
+            transform: scale(1.05);
+        }
+        .image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            color: white;
+            padding: 0.75rem;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .image-card:hover .image-overlay {
+            opacity: 1;
+        }
+        .delete-image-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(231, 76, 60, 0.9);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.2s;
+            border: none;
+            font-size: 0.8rem;
+            z-index: 5;
+        }
+        .image-card:hover .delete-image-btn {
+            opacity: 1;
+        }
+        .upload-area {
+            border: 3px dashed var(--border);
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            background: #f8fafc;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 2rem;
+        }
+        .upload-area:hover {
+            border-color: var(--accent);
+            background: white;
+        }
+        .upload-area i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .lightbox-modal.active {
+            display: flex;
+        }
+        .lightbox-header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            color: white;
+            z-index: 10;
+        }
+        .lightbox-img {
+            max-width: 90%;
+            max-height: 75vh;
+            object-fit: contain;
+            border-radius: 0.5rem;
+        }
+        .lightbox-nav {
+            position: absolute;
+            width: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            padding: 0 2rem;
+            pointer-events: none;
+        }
+        .lightbox-prev, .lightbox-next {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            pointer-events: auto;
+            font-size: 1.5rem;
+            transition: background 0.2s;
+        }
+        .lightbox-prev:hover, .lightbox-next:hover {
+            background: rgba(255,255,255,0.4);
+        }
+        .lightbox-thumbnails {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            overflow-x: auto;
+            justify-content: center;
+            background: rgba(0,0,0,0.6);
+        }
+        .lightbox-thumb {
+            width: 60px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 4px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            opacity: 0.6;
+            transition: all 0.2s;
+        }
+        .lightbox-thumb.active {
+            opacity: 1;
+            border-color: var(--accent);
+        }
+        .lightbox-close {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+            line-height: 1;
+        }
+        .daily-log-form {
+            background: #f8fafc;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-control {
+            width: 100%;
+            padding: 0.6rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 0.75rem;
+            font-size: 0.9rem;
+        }
+        .log-entry {
+            background: white;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .empty-state {
+            text-align: center;
+            color: var(--text-light);
+            padding: 2rem;
+            background: #f8fafc;
+            border-radius: 1rem;
+        }
+        .footer-note {
+            background: var(--primary);
+            color: #94a3b8;
+            text-align: center;
+            padding: 1rem;
+            margin-top: 2rem;
+            font-size: 0.8rem;
+        }
+        .image-upload-input {
+            display: none;
+        }
+        @media (max-width: 768px) {
+            .image-thumbnail-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
+            .lightbox-nav {
+                padding: 0 0.5rem;
+            }
+            .lightbox-prev, .lightbox-next {
+                width: 36px;
+                height: 36px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">KEE <span>CONSTRUCTION</span></div>
+        <div class="nav-links">
+            <a id="nav-home">Home</a>
+            <a id="nav-dashboard">Dashboard</a>
+            <span id="userDisplay" class="login-info"></span>
+            <button id="loginBtn" class="btn-outline-light"><i class="bi bi-box-arrow-in-right"></i> Login</button>
+            <button id="logoutBtn" class="btn-outline-light" style="display:none;"><i class="bi bi-box-arrow-right"></i> Logout</button>
+        </div>
+    </nav>
+
+    <div id="app"></div>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <h3><i class="bi bi-person-badge"></i> Client Login</h3>
+            <input type="text" id="loginUsername" placeholder="Username (full name)" value="Arun Kumar">
+            <input type="password" id="loginPassword" placeholder="Password (full name + 123)" value="Arun Kumar123">
+            <div style="display: flex; gap:1rem; justify-content: flex-end;">
+                <button id="closeModalBtn" class="btn btn-outline">Cancel</button>
+                <button id="loginSubmitBtn" class="btn btn-primary">Login</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="lightboxModal" class="lightbox-modal">
+        <div class="lightbox-header">
+            <span class="lightbox-title" id="lightboxTitle">Project Gallery</span>
+            <span class="lightbox-counter" id="lightboxCounter"></span>
+            <button class="lightbox-close" id="lightboxClose">&times;</button>
+        </div>
+        <div class="lightbox-nav">
+            <span class="lightbox-prev" id="lightboxPrev"><i class="bi bi-chevron-left"></i></span>
+            <span class="lightbox-next" id="lightboxNext"><i class="bi bi-chevron-right"></i></span>
+        </div>
+        <img id="lightboxImg" class="lightbox-img" src="" alt="Project Image">
+        <div class="lightbox-thumbnails" id="lightboxThumbnails"></div>
+    </div>
+
+    <input type="file" id="imageUploadInput" class="image-upload-input" accept="image/*" multiple>
+
+    <footer class="footer-note">
+        <p>© 2025 KEE Construction · Professional Construction Management · All data stored locally</p>
+    </footer>
+
+    <script>
+        (function(){
+            'use strict';
+
+            const STORAGE_KEY = 'kee_construction_v2';
+            
+            function generateDefaultData() {
+                const users = [], projects = [];
+                for (let i = 1; i <= 10; i++) {
+                    const clientId = i;
+                    const fullName = DEFAULT_NAMES[i-1];
+                    const city = DEFAULT_CITIES[i-1];
+                    const username = fullName;
+                    const password = fullName + "123";
+                    users.push({
+                        id: clientId,
+                        username: username,
+                        fullName: fullName,
+                        password: password,
+                        role: 'client',
+                        projectIds: [clientId]
+                    });
+                    const sampleImages = [
+                        'https://placehold.co/800x600/1E3A3A/white?text=Foundation',
+                        'https://placehold.co/800x600/E67E22/white?text=Structure',
+                        'https://placehold.co/800x600/2C5F5F/white?text=Roofing',
+                        'https://placehold.co/800x600/F39C12/white?text=Interior'
+                    ];
+                    projects.push({
+                        id: clientId,
+                        name: `${fullName.split(' ')[0]}'s Residence`,
+                        location: city,
+                        startDate: `2025-0${(i%3)+1}-10`,
+                        status: i % 3 === 0 ? 'completed' : (i % 2 === 0 ? 'in-progress' : 'planning'),
+                        clientId: clientId,
+                        images: sampleImages.slice(0, 3),
+                        workers: [
+                            { id: `w${i}1`, name: `Mason ${i}`, role: 'Mason', salaryPerDay: 800, daysWorked: 15 + i },
+                            { id: `w${i}2`, name: `Helper ${i}`, role: 'Labor', salaryPerDay: 500, daysWorked: 18 + i }
+                        ],
+                        expenses: [
+                            { id: `e${i}1`, description: 'Cement', amount: 40000 + i*1000 },
+                            { id: `e${i}2`, description: 'Steel', amount: 60000 + i*2000 }
+                        ],
+                        dailyLog: [
+                            { id: `d${i}1`, date: `2025-02-0${i}`, work: 'Excavation for foundation', notes: 'Depth 5ft, soil stable' },
+                            { id: `d${i}2`, date: `2025-02-0${i+1}`, work: 'Foundation concrete pouring', notes: 'Grade M20, 10 cubic meters' }
+                        ]
+                    });
+                }
+                // Admin user with a unique ID that does not conflict with client IDs
+                users.push({ id: 11, username: 'admin', password: 'admin123', role: 'admin', fullName: 'Administrator', projectIds: [] });
+                // Next IDs start at 12 to avoid conflict with existing users/projects
+                return { users, projects, nextProjectId: 12, nextUserId: 12 };
+            }
+
+            function resetToDefault() {
+                if (confirm('⚠️ This will delete all current data and restore the default 10 clients and admin. All your changes will be lost. Are you sure?')) {
+                    const def = generateDefaultData();
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(def));
+                    data = def;
+                    currentUser = null;
+                    activeTabCache = null;
+                    updateNav();
+                    renderHome();
+                    alert('Data has been reset to default!');
+                }
+            }
+
+            function loadData() {
+                const stored = localStorage.getItem(STORAGE_KEY);
+                if (stored) {
+                    try {
+                        const parsed = JSON.parse(stored);
+                        // Check if the data uses the correct schema (full name as username)
+                        const firstClient = parsed.users.find(u => u.role === 'client');
+                        if (firstClient && firstClient.username && firstClient.username.includes('client')) {
+                            console.log("Old schema detected, resetting to default...");
+                            const def = generateDefaultData();
+                            localStorage.setItem(STORAGE_KEY, JSON.stringify(def));
+                            return def;
+                        }
+                        // Ensure nextProjectId and nextUserId exist; if not, set them to a safe value
+                        if (!parsed.nextProjectId || parsed.nextProjectId <= 11) parsed.nextProjectId = 12;
+                        if (!parsed.nextUserId || parsed.nextUserId <= 11) parsed.nextUserId = 12;
+                        return parsed;
+                    } catch { return generateDefaultData(); }
+                } else {
+                    const def = generateDefaultData();
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(def));
+                    return def;
+                }
+            }
+
+            function saveData(data) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            }
+
+            let data = loadData();
+            let currentUser = null;
+            let lightboxImages = [], lightboxIndex = 0;
+            let activeTabCache = null;
+
+            const appEl = document.getElementById('app');
+            const loginBtn = document.getElementById('loginBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const loginModal = document.getElementById('loginModal');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            const loginSubmit = document.getElementById('loginSubmitBtn');
+            const navHome = document.getElementById('nav-home');
+            const navDashboard = document.getElementById('nav-dashboard');
+            const userDisplay = document.getElementById('userDisplay');
+            const lightboxModalEl = document.getElementById('lightboxModal');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxClose = document.getElementById('lightboxClose');
+            const lightboxPrev = document.getElementById('lightboxPrev');
+            const lightboxNext = document.getElementById('lightboxNext');
+            const lightboxCounter = document.getElementById('lightboxCounter');
+            const lightboxThumbnails = document.getElementById('lightboxThumbnails');
+            const imageUploadInput = document.getElementById('imageUploadInput');
+
+            function escapeHtml(str) {
+                if (!str) return '';
+                return str.replace(/[&<>]/g, function(m) {
+                    if (m === '&') return '&amp;';
+                    if (m === '<') return '&lt;';
+                    if (m === '>') return '&gt;';
+                    return m;
+                });
+            }
+
+            // Lightbox functions
+            function openLightbox(images, startIndex, title) {
+                lightboxImages = images;
+                lightboxIndex = startIndex;
+                document.getElementById('lightboxTitle').textContent = title;
+                updateLightboxDisplay();
+                lightboxModalEl.classList.add('active');
+                document.addEventListener('keydown', lightboxKeyHandler);
+            }
+            function updateLightboxDisplay() {
+                if (!lightboxImages.length) return;
+                lightboxImg.src = lightboxImages[lightboxIndex];
+                lightboxCounter.textContent = `${lightboxIndex+1} / ${lightboxImages.length}`;
+                lightboxThumbnails.innerHTML = '';
+                lightboxImages.forEach((img, idx) => {
+                    const thumb = document.createElement('img');
+                    thumb.src = img;
+                    thumb.className = `lightbox-thumb ${idx === lightboxIndex ? 'active' : ''}`;
+                    thumb.onclick = () => { lightboxIndex = idx; updateLightboxDisplay(); };
+                    lightboxThumbnails.appendChild(thumb);
+                });
+            }
+            function lightboxKeyHandler(e) {
+                if (!lightboxModalEl.classList.contains('active')) return;
+                if (e.key === 'ArrowLeft') navigateLightbox(-1);
+                else if (e.key === 'ArrowRight') navigateLightbox(1);
+                else if (e.key === 'Escape') closeLightbox();
+            }
+            function navigateLightbox(dir) {
+                if (lightboxImages.length) {
+                    lightboxIndex = (lightboxIndex + dir + lightboxImages.length) % lightboxImages.length;
+                    updateLightboxDisplay();
+                }
+            }
+            function closeLightbox() {
+                lightboxModalEl.classList.remove('active');
+                document.removeEventListener('keydown', lightboxKeyHandler);
+            }
+            lightboxClose.addEventListener('click', closeLightbox);
+            lightboxPrev.addEventListener('click', () => navigateLightbox(-1));
+            lightboxNext.addEventListener('click', () => navigateLightbox(1));
+
+            function updateNav() {
+                if (currentUser) {
+                    userDisplay.innerText = `👤 ${currentUser.fullName} (${currentUser.role})`;
+                    loginBtn.style.display = 'none';
+                    logoutBtn.style.display = 'inline-block';
+                } else {
+                    userDisplay.innerText = '';
+                    loginBtn.style.display = 'inline-block';
+                    logoutBtn.style.display = 'none';
+                }
+            }
+
+            // ---------- Client Management (Home) ----------
+            function renderHome() {
+                const clientUsers = data.users.filter(u => u.role === 'client').sort((a,b) => a.id - b.id);
+                let html = `
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+                        <button id="addClientBtn" class="btn btn-primary"><i class="bi bi-plus-circle"></i> New Client & Project</button>
+                        <button id="resetDataBtn" class="btn btn-outline"><i class="bi bi-arrow-repeat"></i> Reset to Default</button>
+                    </div>
+                    <h1 style="text-align: center; color: var(--primary);">🏗️ Our Clients</h1>
+                    <p style="text-align: center; color: var(--text-light); margin-bottom: 2rem;">Click card to login · Edit/Delete icons on hover</p>
+                    <div class="project-grid">
+                `;
+                clientUsers.forEach(user => {
+                    const project = data.projects.find(p => p.clientId === user.id);
+                    if (!project) return;
+                    html += `<div class="client-card" data-username="${escapeHtml(user.username)}" data-fullname="${escapeHtml(user.fullName)}" data-clientid="${user.id}">
+                        <div class="admin-edit-icon" data-clientid="${user.id}" data-action="edit"><i class="bi bi-pencil"></i></div>
+                        <div class="admin-delete-icon" data-clientid="${user.id}" data-action="delete"><i class="bi bi-trash"></i></div>
+                        <div class="client-name">${escapeHtml(user.fullName)}</div>
+                        <div class="project-title">${escapeHtml(project.name)}</div>
+                        <div class="project-location"><i class="bi bi-geo-alt"></i> ${escapeHtml(project.location)}</div>
+                        <span class="badge ${project.status === 'in-progress' ? 'badge-warning' : ''}">${project.status}</span>
+                    </div>`;
+                });
+                html += `</div>`;
+                appEl.innerHTML = html;
+
+                document.querySelectorAll('.client-card').forEach(card => {
+                    card.addEventListener('click', (e) => {
+                        if (e.target.closest('.admin-edit-icon') || e.target.closest('.admin-delete-icon')) return;
+                        const fullName = card.dataset.fullname;
+                        document.getElementById('loginUsername').value = fullName;
+                        document.getElementById('loginPassword').value = fullName + "123";
+                        loginModal.classList.add('active');
+                    });
+                });
+                document.getElementById('addClientBtn').addEventListener('click', addNewClient);
+                document.getElementById('resetDataBtn').addEventListener('click', resetToDefault);
+                document.querySelectorAll('.admin-edit-icon').forEach(icon => {
+                    icon.addEventListener('click', (e) => { e.stopPropagation(); editClient(parseInt(icon.dataset.clientid)); });
+                });
+                document.querySelectorAll('.admin-delete-icon').forEach(icon => {
+                    icon.addEventListener('click', (e) => { e.stopPropagation(); if(confirm('Delete client and project?')) deleteClient(parseInt(icon.dataset.clientid)); });
+                });
+            }
+
+            function editClient(id) {
+                const user = data.users.find(u => u.id === id);
+                if (!user) return;
+                const project = data.projects.find(p => p.clientId === id);
+                if (!project) return;
+                const newName = prompt("Client full name:", user.fullName);
+                if (newName) {
+                    user.fullName = newName;
+                    user.username = newName;
+                    user.password = newName + "123";
+                }
+                const newProjName = prompt("Project name:", project.name);
+                if (newProjName) project.name = newProjName;
+                const newLoc = prompt("Location:", project.location);
+                if (newLoc) project.location = newLoc;
+                saveData(data);
+                renderHome();
+            }
+
+            function deleteClient(id) {
+                data.users = data.users.filter(u => u.id !== id);
+                data.projects = data.projects.filter(p => p.clientId !== id);
+                saveData(data);
+                if (currentUser && currentUser.id === id) logout();
+                renderHome();
+            }
+
+            function addNewClient() {
+                // Use nextUserId for the new client (ensures uniqueness)
+                const newId = data.nextUserId;
+                const newFullName = prompt("Client full name:", `Client ${newId}`);
+                if (!newFullName) return;
+                const newProjectName = prompt("Project name:", `${newFullName.split(' ')[0]}'s Residence`);
+                if (!newProjectName) return;
+                const newLocation = prompt("Location:", "Chennai");
+                if (!newLocation) return;
+
+                // Ensure username uniqueness (if duplicate, append a number)
+                let username = newFullName;
+                let counter = 1;
+                while (data.users.some(u => u.username === username)) {
+                    username = `${newFullName}${counter}`;
+                    counter++;
+                }
+                const password = username + "123";
+
+                data.users.push({
+                    id: newId,
+                    username: username,
+                    fullName: newFullName,
+                    password: password,
+                    role: 'client',
+                    projectIds: [newId]
+                });
+                data.projects.push({
+                    id: newId,
+                    name: newProjectName,
+                    location: newLocation,
+                    startDate: new Date().toISOString().slice(0,10),
+                    status: 'planning',
+                    clientId: newId,
+                    images: [],
+                    workers: [],
+                    expenses: [],
+                    dailyLog: []
+                });
+                // Increment both next IDs to keep them in sync
+                data.nextUserId = newId + 1;
+                data.nextProjectId = newId + 1;
+                saveData(data);
+                renderHome();
+            }
+
+            // ---------- Project Details ----------
+            function renderProjectDetails(projectId, role) {
+                const project = data.projects.find(p => p.id === projectId);
+                if (!project) return;
+                const client = data.users.find(u => u.id === project.clientId);
+                const clientName = client ? client.fullName : 'Client';
+                const canEdit = (role === 'client' || role === 'admin');
+
+                const previousActiveTab = activeTabCache;
+
+                appEl.innerHTML = `
+                    <div class="card">
+                        <div style="display:flex; justify-content: space-between; align-items:center; flex-wrap:wrap;">
+                            <h2 style="color: var(--primary);">${escapeHtml(project.name)}</h2>
+                            <span class="badge ${project.status === 'in-progress' ? 'badge-warning' : ''}">${project.status}</span>
+                        </div>
+                        <p style="margin:0.5rem 0 1.5rem; color: var(--text-light);"><i class="bi bi-geo-alt"></i> ${escapeHtml(project.location)} · started ${project.startDate}</p>
+                        <div class="tabs">
+                            <div class="tab" data-tab="overview">Overview</div>
+                            <div class="tab" data-tab="images">Images <span class="image-count" style="margin-left:0.5rem;">${project.images.length}</span></div>
+                            <div class="tab" data-tab="workers">Workers</div>
+                            <div class="tab" data-tab="expenses">Expenses</div>
+                            <div class="tab" data-tab="dailyLog">Daily Log</div>
+                        </div>
+                        <div id="detailOverview" class="detail-section"></div>
+                        <div id="detailImages" class="detail-section"></div>
+                        <div id="detailWorkers" class="detail-section"></div>
+                        <div id="detailExpenses" class="detail-section"></div>
+                        <div id="detailDailyLog" class="detail-section"></div>
+                        <div style="margin-top: 2rem;"><button id="backBtn" class="btn btn-outline"><i class="bi bi-arrow-left"></i> Back</button></div>
+                    </div>
+                `;
+
+                // Overview
+                document.getElementById('detailOverview').innerHTML = `
+                    <p><strong><i class="bi bi-person"></i> Client:</strong> ${escapeHtml(clientName)}</p>
+                    <p><strong><i class="bi bi-geo-alt"></i> Location:</strong> ${escapeHtml(project.location)}</p>
+                    <p><strong><i class="bi bi-calendar"></i> Start Date:</strong> ${project.startDate}</p>
+                    <p><strong><i class="bi bi-info-circle"></i> Status:</strong> ${project.status}</p>
+                    <p><strong><i class="bi bi-people"></i> Workers:</strong> ${project.workers.length}</p>
+                    <p><strong><i class="bi bi-currency-rupee"></i> Total Expenses:</strong> ₹${project.expenses.reduce((s,e) => s+e.amount, 0)}</p>
+                    <p><strong><i class="bi bi-images"></i> Images:</strong> ${project.images.length}</p>
+                    ${canEdit ? `<button class="btn btn-sm btn-primary" id="editOverviewBtn"><i class="bi bi-pencil"></i> Edit Details</button>` : ''}
+                `;
+
+                // Images Tab
+                let imagesHtml = `<div class="gallery-header"><h3><i class="bi bi-images"></i> Project Gallery</h3><span class="image-count">${project.images.length} images</span></div>`;
+                if (canEdit) {
+                    imagesHtml += `<div class="upload-area" id="uploadArea"><i class="bi bi-cloud-upload"></i><p>Click to upload images</p><small>Multiple images allowed (JPG/PNG)</small></div>`;
+                }
+                if (project.images.length === 0) {
+                    imagesHtml += `<p class="empty-state"><i class="bi bi-image"></i> No images uploaded yet.</p>`;
+                } else {
+                    imagesHtml += `<div class="image-thumbnail-grid" id="imageThumbnailGrid">`;
+                    project.images.forEach((img, idx) => {
+                        imagesHtml += `<div class="image-card" data-index="${idx}"><img src="${img}" alt="Project image"><div class="image-overlay"><span>Image ${idx+1}</span></div>${canEdit ? `<div class="delete-image-btn" data-index="${idx}"><i class="bi bi-trash"></i></div>` : ''}</div>`;
+                    });
+                    imagesHtml += `</div>`;
+                }
+                document.getElementById('detailImages').innerHTML = imagesHtml;
+
+                // Workers table
+                const workersEl = document.getElementById('detailWorkers');
+                let workersHtml = `<table><thead><tr><th>Name</th><th>Role</th><th>Salary/Day</th><th>Days</th><th>Total</th><th>Actions</th></tr></thead><tbody>`;
+                project.workers.forEach(w => {
+                    workersHtml += `<tr>
+                        <td>${escapeHtml(w.name)}</td>
+                        <td>${escapeHtml(w.role)}</td>
+                        <td>₹${w.salaryPerDay}</td>
+                        <td>${w.daysWorked}</td>
+                        <td>₹${w.salaryPerDay * w.daysWorked}</td>
+                        <td><i class="bi bi-pencil action-icon edit-worker" data-worker-id="${w.id}"></i> <i class="bi bi-trash action-icon delete-worker" data-worker-id="${w.id}"></i></td>
+                    </tr>`;
+                });
+                workersHtml += `</tbody></table>${canEdit ? '<button class="btn btn-sm btn-primary" id="addWorkerBtn"><i class="bi bi-plus"></i> Add Worker</button>' : ''}`;
+                workersEl.innerHTML = workersHtml;
+
+                // Expenses table
+                const expEl = document.getElementById('detailExpenses');
+                let expHtml = `<table><thead><tr><th>Description</th><th>Amount (₹)</th><th>Actions</th></tr></thead><tbody>`;
+                project.expenses.forEach(e => {
+                    expHtml += `<tr>
+                        <td>${escapeHtml(e.description)}</td>
+                        <td>₹${e.amount}</td>
+                        <td><i class="bi bi-pencil action-icon edit-expense" data-exp-id="${e.id}"></i> <i class="bi bi-trash action-icon delete-expense" data-exp-id="${e.id}"></i></td>
+                    </tr>`;
+                });
+                expHtml += `</tbody></table>${canEdit ? '<button class="btn btn-sm btn-primary" id="addExpenseBtn"><i class="bi bi-plus"></i> Add Expense</button>' : ''}`;
+                expEl.innerHTML = expHtml;
+
+                // Daily Log
+                const logEl = document.getElementById('detailDailyLog');
+                let logHtml = '';
+                if (canEdit) {
+                    logHtml += `<div class="daily-log-form"><h4><i class="bi bi-journal-plus"></i> Add New Log Entry</h4><div class="form-group"><label>Date</label><input type="date" id="logDate" class="form-control" value="${new Date().toISOString().slice(0,10)}"></div><div class="form-group"><label>Work Done</label><input type="text" id="logWork" class="form-control" placeholder="e.g., Concrete pouring"></div><div class="form-group"><label>Notes</label><textarea id="logNotes" class="form-control" rows="2"></textarea></div><button id="addLogBtn" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Add Entry</button></div>`;
+                }
+                logHtml += `<div class="log-entries"><h4><i class="bi bi-journal"></i> Previous Entries</h4>`;
+                if (project.dailyLog.length === 0) logHtml += `<p class="empty-state">No daily log entries yet.</p>`;
+                else {
+                    [...project.dailyLog].sort((a,b)=>new Date(b.date)-new Date(a.date)).forEach(log => {
+                        logHtml += `<div class="log-entry" data-log-id="${log.id}">
+                            <div class="log-content">
+                                <div class="log-date">${log.date}</div>
+                                <div class="log-work">${escapeHtml(log.work)}</div>
+                                ${log.notes ? `<div class="log-notes">${escapeHtml(log.notes)}</div>` : ''}
+                            </div>
+                            ${canEdit ? `<div class="log-actions"><i class="bi bi-pencil action-icon edit-log" data-log-id="${log.id}"></i> <i class="bi bi-trash action-icon delete-log" data-log-id="${log.id}"></i></div>` : ''}
+                        </div>`;
+                    });
+                }
+                logHtml += `</div>`;
+                logEl.innerHTML = logHtml;
+
+                // Tab activation
+                const tabs = document.querySelectorAll('.tab');
+                function activateTab(tabName) {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.detail-section').forEach(sec => sec.classList.remove('active'));
+                    const targetTab = Array.from(tabs).find(t => t.dataset.tab === tabName);
+                    if (targetTab) targetTab.classList.add('active');
+                    const targetSection = document.getElementById(`detail${tabName.charAt(0).toUpperCase() + tabName.slice(1)}`);
+                    if (targetSection) targetSection.classList.add('active');
+                    activeTabCache = tabName;
+                }
+                tabs.forEach(tab => {
+                    tab.addEventListener('click', (e) => activateTab(tab.dataset.tab));
+                });
+                const startTab = (previousActiveTab && ['overview','images','workers','expenses','dailyLog'].includes(previousActiveTab)) ? previousActiveTab : 'overview';
+                activateTab(startTab);
+
+                // Back button
+                document.getElementById('backBtn').addEventListener('click', () => { activeTabCache = null; renderDashboard(); });
+
+                // ---------- Event Delegation for dynamic elements ----------
+                // Workers edit/delete
+                const workersContainer = document.getElementById('detailWorkers');
+                if (workersContainer) {
+                    workersContainer.addEventListener('click', (e) => {
+                        const editBtn = e.target.closest('.edit-worker');
+                        const deleteBtn = e.target.closest('.delete-worker');
+                        if (editBtn) {
+                            const workerId = editBtn.dataset.workerId;
+                            const worker = project.workers.find(w => w.id === workerId);
+                            if (worker) {
+                                const newName = prompt('Worker name:', worker.name);
+                                if (newName) worker.name = newName;
+                                const newRole = prompt('Role:', worker.role);
+                                if (newRole) worker.role = newRole;
+                                const newSal = parseInt(prompt('Salary per day:', worker.salaryPerDay));
+                                if (!isNaN(newSal)) worker.salaryPerDay = newSal;
+                                const newDays = parseInt(prompt('Days worked:', worker.daysWorked));
+                                if (!isNaN(newDays)) worker.daysWorked = newDays;
+                                saveData(data);
+                                const curTab = activeTabCache;
+                                renderProjectDetails(projectId, role);
+                                if (curTab) activateTab(curTab);
+                            }
+                        } else if (deleteBtn) {
+                            const workerId = deleteBtn.dataset.workerId;
+                            if (confirm('Delete this worker?')) {
+                                project.workers = project.workers.filter(w => w.id !== workerId);
+                                saveData(data);
+                                const curTab = activeTabCache;
+                                renderProjectDetails(projectId, role);
+                                if (curTab) activateTab(curTab);
+                            }
+                        }
+                    });
+                }
+
+                // Expenses edit/delete
+                const expensesContainer = document.getElementById('detailExpenses');
+                if (expensesContainer) {
+                    expensesContainer.addEventListener('click', (e) => {
+                        const editBtn = e.target.closest('.edit-expense');
+                        const deleteBtn = e.target.closest('.delete-expense');
+                        if (editBtn) {
+                            const expId = editBtn.dataset.expId;
+                            const expense = project.expenses.find(ex => ex.id === expId);
+                            if (expense) {
+                                const newDesc = prompt('Description:', expense.description);
+                                if (newDesc) expense.description = newDesc;
+                                const newAmt = parseInt(prompt('Amount:', expense.amount));
+                                if (!isNaN(newAmt)) expense.amount = newAmt;
+                                saveData(data);
+                                const curTab = activeTabCache;
+                                renderProjectDetails(projectId, role);
+                                if (curTab) activateTab(curTab);
+                            }
+                        } else if (deleteBtn) {
+                            const expId = deleteBtn.dataset.expId;
+                            if (confirm('Delete this expense?')) {
+                                project.expenses = project.expenses.filter(ex => ex.id !== expId);
+                                saveData(data);
+                                const curTab = activeTabCache;
+                                renderProjectDetails(projectId, role);
+                                if (curTab) activateTab(curTab);
+                            }
+                        }
+                    });
+                }
+
+                // Daily Log edit/delete
+                const logContainer = document.getElementById('detailDailyLog');
+                if (logContainer) {
+                    logContainer.addEventListener('click', (e) => {
+                        const editBtn = e.target.closest('.edit-log');
+                        const deleteBtn = e.target.closest('.delete-log');
+                        if (editBtn) {
+                            const logId = editBtn.dataset.logId;
+                            const logEntry = project.dailyLog.find(l => l.id === logId);
+                            if (logEntry) {
+                                const newDate = prompt('Date (YYYY-MM-DD):', logEntry.date);
+                                if (newDate) logEntry.date = newDate;
+                                const newWork = prompt('Work done:', logEntry.work);
+                                if (newWork) logEntry.work = newWork;
+                                const newNotes = prompt('Notes:', logEntry.notes || '');
+                                if (newNotes !== null) logEntry.notes = newNotes;
+                                saveData(data);
+                                const curTab = activeTabCache;
+                                renderProjectDetails(projectId, role);
+                                if (curTab) activateTab(curTab);
+                            }
+                        } else if (deleteBtn) {
+                            const logId = deleteBtn.dataset.logId;
+                            if (confirm('Delete this log entry?')) {
+                                project.dailyLog = project.dailyLog.filter(l => l.id !== logId);
+                                saveData(data);
+                                const curTab = activeTabCache;
+                                renderProjectDetails(projectId, role);
+                                if (curTab) activateTab(curTab);
+                            }
+                        }
+                    });
+                }
+
+                // ---------- Image upload and lightbox ----------
+                if (canEdit) {
+                    const uploadArea = document.getElementById('uploadArea');
+                    if (uploadArea) {
+                        uploadArea.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            imageUploadInput.click();
+                        });
+                    }
+
+                    imageUploadInput.onchange = function(e) {
+                        const files = Array.from(imageUploadInput.files);
+                        if (files.length === 0) return;
+                        let processed = 0;
+                        files.forEach(file => {
+                            if (!file.type.startsWith('image/')) {
+                                processed++;
+                                return;
+                            }
+                            const reader = new FileReader();
+                            reader.onload = (ev) => {
+                                project.images.push(ev.target.result);
+                                processed++;
+                                if (processed === files.length) {
+                                    saveData(data);
+                                    const currentTab = activeTabCache;
+                                    renderProjectDetails(projectId, role);
+                                    if (currentTab) activateTab(currentTab);
+                                }
+                            };
+                            reader.onerror = () => {
+                                processed++;
+                                if (processed === files.length) {
+                                    saveData(data);
+                                    const currentTab = activeTabCache;
+                                    renderProjectDetails(projectId, role);
+                                    if (currentTab) activateTab(currentTab);
+                                }
+                            };
+                            reader.readAsDataURL(file);
+                        });
+                        imageUploadInput.value = '';
+                    };
+
+                    const imagesContainer = document.getElementById('detailImages');
+                    if (imagesContainer) {
+                        imagesContainer.addEventListener('click', (e) => {
+                            const deleteBtn = e.target.closest('.delete-image-btn');
+                            if (deleteBtn) {
+                                e.stopPropagation();
+                                const idx = parseInt(deleteBtn.dataset.index);
+                                if (confirm('Delete this image?')) {
+                                    project.images.splice(idx, 1);
+                                    saveData(data);
+                                    const currentTab = activeTabCache;
+                                    renderProjectDetails(projectId, role);
+                                    if (currentTab) activateTab(currentTab);
+                                }
+                            } else {
+                                const imgCard = e.target.closest('.image-card');
+                                if (imgCard) {
+                                    const idx = parseInt(imgCard.dataset.index);
+                                    openLightbox(project.images, idx, project.name);
+                                }
+                            }
+                        });
+                    }
+                } else {
+                    const imagesContainer = document.getElementById('detailImages');
+                    if (imagesContainer) {
+                        imagesContainer.addEventListener('click', (e) => {
+                            const imgCard = e.target.closest('.image-card');
+                            if (imgCard) {
+                                const idx = parseInt(imgCard.dataset.index);
+                                openLightbox(project.images, idx, project.name);
+                            }
+                        });
+                    }
+                }
+
+                if (canEdit) {
+                    const editBtn = document.getElementById('editOverviewBtn');
+                    if (editBtn) editBtn.addEventListener('click', () => {
+                        const newName = prompt('Project name:', project.name); if (newName) project.name = newName;
+                        const newLoc = prompt('Location:', project.location); if (newLoc) project.location = newLoc;
+                        const newDate = prompt('Start Date (YYYY-MM-DD):', project.startDate); if (newDate) project.startDate = newDate;
+                        const newStatus = prompt('Status (planning/in-progress/completed):', project.status); if (newStatus) project.status = newStatus;
+                        saveData(data);
+                        const currentTab = activeTabCache;
+                        renderProjectDetails(projectId, role);
+                        if (currentTab) activateTab(currentTab);
+                    });
+
+                    const addWorkerBtn = document.getElementById('addWorkerBtn');
+                    if (addWorkerBtn) addWorkerBtn.addEventListener('click', () => {
+                        const name = prompt('Worker name:'); if (!name) return;
+                        const roleW = prompt('Role:'); if (!roleW) return;
+                        const sal = parseInt(prompt('Salary per day:')); if (isNaN(sal)) return;
+                        const days = parseInt(prompt('Days worked:')); if (isNaN(days)) return;
+                        project.workers.push({ id: `w${Date.now()}`, name, role: roleW, salaryPerDay: sal, daysWorked: days });
+                        saveData(data);
+                        const currentTab = activeTabCache;
+                        renderProjectDetails(projectId, role);
+                        if (currentTab) activateTab(currentTab);
+                    });
+
+                    const addExpenseBtn = document.getElementById('addExpenseBtn');
+                    if (addExpenseBtn) addExpenseBtn.addEventListener('click', () => {
+                        const desc = prompt('Description:'); if (!desc) return;
+                        const amt = parseInt(prompt('Amount:')); if (isNaN(amt)) return;
+                        project.expenses.push({ id: `e${Date.now()}`, description: desc, amount: amt });
+                        saveData(data);
+                        const currentTab = activeTabCache;
+                        renderProjectDetails(projectId, role);
+                        if (currentTab) activateTab(currentTab);
+                    });
+
+                    const addLogBtn = document.getElementById('addLogBtn');
+                    if (addLogBtn) addLogBtn.addEventListener('click', () => {
+                        const date = document.getElementById('logDate').value;
+                        const work = document.getElementById('logWork').value.trim();
+                        const notes = document.getElementById('logNotes').value.trim();
+                        if (date && work) {
+                            project.dailyLog.push({ id: `d${Date.now()}`, date, work, notes });
+                            saveData(data);
+                            const currentTab = activeTabCache;
+                            renderProjectDetails(projectId, role);
+                            if (currentTab) activateTab(currentTab);
+                        } else alert('Please fill date and work done');
+                    });
+                }
+            }
+
+            // Dashboard
+            function renderDashboard() {
+                if (!currentUser) { renderHome(); return; }
+                if (currentUser.role === 'admin') {
+                    let html = `<h1 style="color: var(--primary);">Admin Dashboard</h1><div class="project-grid">`;
+                    data.projects.forEach(p => {
+                        const client = data.users.find(u => u.id === p.clientId);
+                        html += `<div class="client-card" data-project-id="${p.id}"><div class="client-name">${client ? escapeHtml(client.fullName) : 'Unknown'}</div><div>${escapeHtml(p.name)}</div><div class="project-location"><i class="bi bi-geo-alt"></i> ${escapeHtml(p.location)}</div><span class="badge">${p.status}</span><small><i class="bi bi-images"></i> ${p.images.length} images</small></div>`;
+                    });
+                    html += `</div>`;
+                    appEl.innerHTML = html;
+                    document.querySelectorAll('.client-card').forEach(card => {
+                        card.addEventListener('click', () => renderProjectDetails(parseInt(card.dataset.projectId), 'admin'));
+                    });
+                } else {
+                    const project = data.projects.find(p => p.clientId === currentUser.id);
+                    if (!project) { appEl.innerHTML = `<p>No project found.</p>`; return; }
+                    renderProjectDetails(project.id, 'client');
+                }
+            }
+
+            // Login with case‑insensitive username
+            function login(username, password) {
+                const user = data.users.find(u => u.username.toLowerCase() === username.toLowerCase());
+                if (!user) {
+                    alert('Invalid username');
+                    return;
+                }
+                if (user.role === 'client') {
+                    if (password !== user.password) {
+                        alert('Invalid password');
+                        return;
+                    }
+                } else {
+                    if (password !== user.password) {
+                        alert('Invalid admin password');
+                        return;
+                    }
+                }
+                currentUser = { id: user.id, username: user.username, fullName: user.fullName, role: user.role };
+                loginModal.classList.remove('active');
+                updateNav();
+                renderDashboard();
+            }
+
+            function logout() { currentUser = null; updateNav(); renderHome(); activeTabCache = null; }
+
+            loginBtn.addEventListener('click', () => {
+                const firstClient = data.users.find(u => u.role === 'client');
+                if (firstClient) {
+                    document.getElementById('loginUsername').value = firstClient.fullName;
+                    document.getElementById('loginPassword').value = firstClient.fullName + "123";
+                }
+                loginModal.classList.add('active');
+            });
+            closeModalBtn.addEventListener('click', () => loginModal.classList.remove('active'));
+            loginSubmit.addEventListener('click', () => login(document.getElementById('loginUsername').value.trim(), document.getElementById('loginPassword').value.trim()));
+            logoutBtn.addEventListener('click', logout);
+            navHome.addEventListener('click', () => { activeTabCache = null; renderHome(); });
+            navDashboard.addEventListener('click', () => { if (currentUser) renderDashboard(); else renderHome(); });
+
+            renderHome();
+            updateNav();
+        })();
+    </script>
+</body>
+</html>
